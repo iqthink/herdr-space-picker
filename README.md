@@ -1,46 +1,47 @@
 # Herdr Space Picker
 
-Open a new Herdr space in the right folder, with search, path completion, favorites, and recents.
-
-![Folder launcher](launcher.png)
+Choose a folder before opening a new Herdr space. Search projects, complete paths, and save favorites and recent choices.
 
 ![Folder picker](preview.png)
 
-For the **Herdr desktop app**, tested on **0.1.9** on macOS. Requires **Python 3** on PATH. No npm runtime dependencies. POSIX paths only; Windows and remote machines are not supported by this picker.
+For the **Herdr desktop app**, tested on **0.1.9 on macOS**. Uses POSIX paths and requires **Python 3** on the app's PATH. Windows and remote-folder browsing are not supported in this version. No npm runtime dependencies or network requests.
 
-## Install with your agent
+## Install
 
-Ask your agent to read this repository's `RECIPE.md` and your installed `~/.config/herdr-app/AGENTS.md`, then install both `mods/space-picker/` and `mods/space-picker-launcher/` in the app's mods folder, without overwriting existing mods. Run `herdr-app check` on both installed folders. No custom layout or cloned built-in controls are needed.
+Ask your agent to read this repository's `RECIPE.md` and the installed `~/.config/herdr-app/AGENTS.md`, then copy `mods/space-picker/` to the app's `mods/` directory. Do not overwrite another mod. If the folder is renamed, update the helper path in `main.js` too.
 
-Open the launcher once:
+Validate the installed mod:
 
 ```sh
-herdr-app do mod.open '{"name":"space-picker-launcher"}'
+herdr-app check ~/.config/herdr-app/mods/space-picker
 ```
 
-A small floating **New space** folder button appears over your current layout. Click it to open the picker, drag its dotted grip to reposition it, or click × to hide it. Herdr stores it as a kept window for that layout and restores it on future starts. Run the same command to show it again. It floats over content rather than occupying a reserved sidebar slot; move it if it covers another control. Other layouts need their own one-time launcher activation.
-
-The optional `keys.json` binds ⌘N to the picker. Merge this snippet with your keys; do not replace your entire keys file. The launcher works without any shortcut changes. Herdr's built-in + buttons keep their original behavior.
-
-To open it without a keybinding:
+Open it directly:
 
 ```sh
 herdr-app do mod.open '{"name":"space-picker"}'
 ```
 
+Optionally merge the `keys.json` snippet into your existing keys. It assigns **⌘N** to this picker, replacing the normal New space shortcut. Choose another shortcut if you want to preserve that binding. Do not replace the whole keys file.
+
+The mod works over the original layout. It does not add a sidebar button or change Herdr's existing + controls. See [the integration investigation](docs/integration.md) for the supported release path and the proposed upstream integration.
+
 ## Use
 
-- Type a folder name to search home children and immediate children of common roots.
-- Type an absolute path or `~/…` for path completion at any depth.
-- Use ↑/↓ to select; Tab or › drills into that folder; Enter opens it.
-- A valid typed path opens directly. If a partial path is absent, Enter opens the highlighted completion.
-- Click ☆ to pin a favorite, ★ to remove it. Recent requests are kept locally, up to 12.
-- Browse… opens the system folder browser. Escape or Cancel leaves without creating a space.
-- Results are paged six at a time so keyboard selection remains visible. Arrows beside the page count move between pages.
+- Type a name to search home folders and immediate children of common project roots.
+- Type `/…` or `~/…` to complete paths at any depth. Hidden directories appear when the current prefix starts with a dot.
+- Use ↑/↓ to select, Tab or › to browse deeper, and Enter to open. PageUp/PageDown or the page buttons move through results.
+- A readable typed path opens directly; an incomplete path falls back to the highlighted completion. Selecting with the keyboard takes precedence.
+- Click ☆ to favorite a folder and ★ to unpin it. Up to 12 recent creation requests are remembered.
+- Browse… opens the system folder browser. Cancel/Escape creates no space.
 
-The picker runs a local Python helper to read directory names and follow directory symlinks. It can read folders outside home through your user account. It sends no network requests. Favorites and recents are stored in Herdr shared state under `space-picker.favorites` and `space-picker.recents` (with canonical deduplication identities under `space-picker.identities`).
+## Local data and limits
 
-Herdr's `space.new` command does not provide a terminal-startup success result to mods. Recent entries record validated creation requests; later startup errors are handled by Herdr.
+Favorites, recents, and canonical identities live in Herdr shared state under `space-picker.favorites`, `space-picker.recents`, and `space-picker.identities`. User state is not included in this repository.
+
+The Python helper follows directory symlinks, accepts paths outside home, and uses separate arguments rather than shell interpolation. Each scan has a five-second timeout; Herdr also bounds program execution. Recents retain the selected path while canonical identities deduplicate aliases.
+
+Herdr's mod command API does not return terminal-startup confirmation. Recents record validated creation requests; Herdr handles any later terminal-startup error.
 
 ## Develop
 
@@ -49,12 +50,12 @@ npm test
 herdr-app check ~/.config/herdr-app/mods/space-picker
 ```
 
-`npm test` needs Node and Python 3; users of the installed mod need only Python 3.
+Development tests need Node and Python 3. The installed mod only needs Python 3.
 
 ## Remove
 
-Close the floating launcher with ×, restore your previous New space keybinding if you changed it, and remove the installed `space-picker` and `space-picker-launcher` folders. Shared favorites/recents can remain without affecting other mods.
+Restore the individual shortcut you changed, then remove `mods/space-picker/` from the app. Saved favorites and recents may remain without affecting other mods.
 
-## Share
+## Distribution
 
-Publish this folder to a public GitHub repository and add the topic `herdr-mod`. Herdr indexes mods from their recipe, mod files, and `preview.png`. This is a mod package, not a TUI `herdr-plugin.toml` plugin.
+This repository contains one mod, a recipe, a preview, and an optional keys snippet. Publish to GitHub with topic `herdr-mod` for Herdr's Mods directory. No custom layout is required. Nothing has been published yet.
