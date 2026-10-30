@@ -18,9 +18,11 @@ Click an empty star to favorite that folder; click a filled one to unpin. Browse
 
 ## Built from
 
-One standalone mod, `mods/space-picker/`, with `main.js`, `paths.js`, `folders.py`, and `mod.json`. No layout is shipped. The mod has no required props; Herdr supplies `overlay`. It uses GPUI builders/InputState, `home`, `appHome`, `theme`, `shared`/`setShared`, `exec`, `run`, `pickFolder`, `props`, and `closeOverlay`. Python 3's standard library scans local folders with a five-second timeout per scan through `exec('python3', [helperPath, directory])`, following symlink targets. No shell, network, or generated art.
+A standalone picker, `mods/space-picker/`, with `main.js`, `paths.js`, `folders.py`, and `mod.json`. No layout is shipped. The mod has no required props; Herdr supplies `overlay`. It uses GPUI builders/InputState, `home`, `appHome`, `theme`, `shared`/`setShared`, `exec`, `run`, `pickFolder`, `props`, and `closeOverlay`. Python 3's standard library scans local folders with a five-second timeout per scan through `exec('python3', [helperPath, directory])`, following symlink targets. No shell, network, or generated art.
 
-The optional keys snippet binds `cmd-n` to `mod.open:space-picker`. Adapt to the user's platform and existing bindings. To connect the sidebar + and tab + → New space, clone the user's active layout and relevant shipped `spaces`, `tabs`, and `new-menu` mods with `layout.clone` and `mod.clone`. In the cloned sidebar/menu replace only local New space calls with `openOverlay({mod:'space-picker',kind:'dialog',width:640,height:560})`; keep remote New space actions unchanged. In the cloned tabs point the new-menu overlay at the cloned menu. Update only matching mod references in the cloned layout. Leave other controls, user preferences, and shipped code intact. The mod also works standalone without those clones.
+The launcher is a second small mod, `mods/space-picker-launcher/`, containing `main.js`, `mod.json`, and its own folder SVG. Both mods use place none. Opening the launcher with mod.open bootstraps a kept window: `openOverlay({mod:'space-picker-launcher',props:{launcher:true},kind:'window',key:'space-picker-launcher',keep:true,frame:'none',width:174,height:40,at:{x:16,y:260}})`, then closes only the bootstrap overlay by its captured id. Restored windows receive launcher:true and do not bootstrap again. The root has explicit width 174 and height 40; size_full does not reliably size this window in 0.1.9. Theme colors style a rounded, bordered bar: a 24px drag grip, a folder-plus icon and New space button, and a 26px × close control. Mouse-down handlers on the button/close stop window dragging; the grip leaves its press to the host. Click opens the picker dialog; × closes the kept window. Herdr remembers its spot and restores it with its layout on restart. Switching layouts closes it; returning to that layout restores it.
+
+Install both mod folders, check both, and invoke `herdr-app do mod.open '{"name":"space-picker-launcher"}'` once. No layout files or built-in mod clones are needed. The optional keys snippet binds cmd-n to mod.open:space-picker; adapt it to existing user bindings. Exact insertion beside the built-in sidebar + is outside this package: Herdr 0.1.9 documents no action-contribution hook there.
 
 ## Watch out
 
@@ -31,7 +33,8 @@ The filesystem helper is located through `appHome() + '/mods/space-picker/folder
 ## Done when
 
 - The installed mod passes `herdr-app check` and `npm test` passes in the source repository.
-- ⌘N (if installed) and the cloned sidebar's local + open the dialog.
+- The floating New space button opens the picker on the original main layout; its grip moves it, and × hides it.
+- ⌘N opens the picker if the optional shortcut was installed.
 - Searching a known project finds it; typing a partial path and Tab completes it.
 - Enter creates a space whose terminal starts in the chosen folder, including names with spaces.
 - Symlinked roots appear; dot-prefixed completion includes hidden directories.

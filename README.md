@@ -2,15 +2,25 @@
 
 Open a new Herdr space in the right folder, with search, path completion, favorites, and recents.
 
+![Folder launcher](launcher.png)
+
 ![Folder picker](preview.png)
 
 For the **Herdr desktop app**, tested on **0.1.9** on macOS. Requires **Python 3** on PATH. No npm runtime dependencies. POSIX paths only; Windows and remote machines are not supported by this picker.
 
 ## Install with your agent
 
-Ask your agent to read this repository's `RECIPE.md` and your installed `~/.config/herdr-app/AGENTS.md`, then add the mod to your current layout. Copy `mods/space-picker/` into your app's mods folder, without replacing an existing mod. Run `herdr-app check` on the installed folder.
+Ask your agent to read this repository's `RECIPE.md` and your installed `~/.config/herdr-app/AGENTS.md`, then install both `mods/space-picker/` and `mods/space-picker-launcher/` in the app's mods folder, without overwriting existing mods. Run `herdr-app check` on both installed folders. No custom layout or cloned built-in controls are needed.
 
-The optional `keys.json` binds ⌘N to the picker. Merge this snippet with your keys; do not replace your entire keys file. The recipe explains how to connect existing New space buttons using personal clones of shipped controls.
+Open the launcher once:
+
+```sh
+herdr-app do mod.open '{"name":"space-picker-launcher"}'
+```
+
+A small floating **New space** folder button appears over your current layout. Click it to open the picker, drag its dotted grip to reposition it, or click × to hide it. Herdr stores it as a kept window for that layout and restores it on future starts. Run the same command to show it again. It floats over content rather than occupying a reserved sidebar slot; move it if it covers another control. Other layouts need their own one-time launcher activation.
+
+The optional `keys.json` binds ⌘N to the picker. Merge this snippet with your keys; do not replace your entire keys file. The launcher works without any shortcut changes. Herdr's built-in + buttons keep their original behavior.
 
 To open it without a keybinding:
 
@@ -43,7 +53,7 @@ herdr-app check ~/.config/herdr-app/mods/space-picker
 
 ## Remove
 
-Restore your previous New space keybinding and the layout/mod references you changed, then remove the installed `space-picker` folder. Shared favorites/recents can remain without affecting other mods.
+Close the floating launcher with ×, restore your previous New space keybinding if you changed it, and remove the installed `space-picker` and `space-picker-launcher` folders. Shared favorites/recents can remain without affecting other mods.
 
 ## Share
 
