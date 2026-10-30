@@ -1,6 +1,6 @@
 # Herdr Space Picker
 
-One standalone folder-picker mod for the new Herdr desktop app, tested on macOS app 0.1.9. The user wants the original main layout and Command-N. Floating launchers and copied sidebar/tab controls were tried and rejected; do not reintroduce them.
+One standalone folder-picker mod for the new Herdr desktop app, tested on macOS app 0.1.9. The user wants the original main layout and Command-N. The default setup has no floating launcher or copied controls. An optional user-chosen + integration may clone only the layout and Spaces sidebar, as documented.
 
 ## Source and validation
 
@@ -22,6 +22,8 @@ One standalone folder-picker mod for the new Herdr desktop app, tested on macOS 
 
 Ship only mods/space-picker/, RECIPE.md, preview.png, and optional keys.json. Existing Command-N now opens the picker; built-in + buttons keep their original action. Do not overwrite another user's keys file or silently replace a conflicting shortcut. App-managed user data stays out of the repository.
 
-The user wants an inline folder action inside the Spaces header, beside +. Source investigation and a proposed upstream discussion are in docs/integration.md. No inline extension exists in 0.1.9. Docking explicitly skips shipped layouts. Upstream scope should favor a small shipped-mod change using existing shared()/setShared()/run() over a new Rust-core extension framework. No upstream issue or PR has been sent.
+The user wants an inline folder action inside the Spaces header, beside +. Source investigation and a proposed upstream discussion are in docs/integration.md. No inline extension exists in 0.1.9. Docking explicitly skips shipped layouts. Upstream scope should favor a small shipped-mod change using existing shared()/setShared()/run() over a new Rust-core extension framework. The upstream issue URL is recorded in docs/integration.md after submission.
 
-Retired task-created app files (folder-spaces layout, three UI clones, floating launcher, old key snapshot) were removed from the live app and moved to `/private/tmp/herdr-retired-picker-ui-jebwsa1x` for recovery. Their source experiments remain recoverable in Git history. Never edit app-owned windows.json just to remove historical position metadata.
+Optional + integration is documented in docs/plus-button.md. It uses fresh layout/sidebar clones generated from each user's installed version, not bundled copies. Only create these when the user explicitly chooses that option. Never rewrite remote-machine actions or alter their stock layouts. Right-click replacement is not a default: it replaces a whole menu and still needs a personal layout.
+
+Public distribution uses a clean source snapshot so discarded prototypes and private workstation notes are not published. MIT licensed. Do not push local experiment-history branches.

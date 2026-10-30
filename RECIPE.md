@@ -22,7 +22,7 @@ One mod at `mods/space-picker/`: `main.js`, `paths.js`, `folders.py`, and `mod.j
 
 It uses GPUI builders/InputState, `home`, `appHome`, `theme`, `shared`/`setShared`, `exec`, `run`, `pickFolder`, `props`, and `closeOverlay`. Python 3's standard library scans directories through `exec('python3', [helperPath, directory, mode])`, with a five-second scan timeout and a cheap validation mode. No shell, network, or generated art.
 
-Install only the mod folder, check it, then invoke `herdr-app do mod.open '{"name":"space-picker"}'`. The optional `keys.json` assigns cmd-n to mod.open:space-picker. Merge only that binding, with the user's agreement to replace their existing New space shortcut, or choose another key. No copied sidebar, tab bar, floating launcher, or custom layout is required. Built-in + buttons keep Herdr's default behavior.
+Install only the mod folder, check it, then invoke `herdr-app do mod.open '{"name":"space-picker"}'`. The optional `keys.json` assigns cmd-n to mod.open:space-picker. Merge only that binding, with the user's agreement to replace their existing New space shortcut, or choose another key. The default installation requires no copied sidebar, tab bar, floating launcher, or custom layout. If the user explicitly wants clickable + integration, follow docs/plus-button.md to create a personal layout and Spaces sidebar copy; do not create these for shortcut-only users. Built-in + buttons keep Herdr's default behavior.
 
 ## Watch out
 
@@ -30,7 +30,7 @@ This targets the desktop app, not the legacy TUI plugin system. Tested on macOS 
 
 Keep dot segments until the OS resolves them; lexical parent traversal changes symlink semantics. Ignore stale asynchronous completion results. Never interpolate paths into shell commands. Do not ship shared user data. `run()` returns null, so recents represent requests rather than confirmed terminal startup.
 
-The helper is located at appHome() + '/mods/space-picker/folders.py'; rename that path too if the mod name changes. Six-row paging avoids the VirtualListScrollHandle.new() checker panic observed in 0.1.9. Do not add floating controls or clone Herdr UI as part of the default installation. The proposed inline sidebar integration is research, not an existing API; see docs/integration.md.
+The helper is located at appHome() + '/mods/space-picker/folders.py'; rename that path too if the mod name changes. Six-row paging avoids the VirtualListScrollHandle.new() checker panic observed in 0.1.9. Do not add floating controls or clone Herdr UI as part of the default installation. Personal + integration is optional and must be chosen explicitly. The proposed inline sidebar integration is research, not an existing API; see docs/integration.md.
 
 ## Done when
 

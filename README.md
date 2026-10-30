@@ -2,11 +2,21 @@
 
 Choose a folder before opening a new Herdr space. Search projects, complete paths, and save favorites and recent choices.
 
-![Folder picker](preview.png)
+![Folder picker favorites](preview.png)
 
 For the **Herdr desktop app**, tested on **0.1.9 on macOS**. Uses POSIX paths and requires **Python 3** on the app's PATH. Windows and remote-folder browsing are not supported in this version. No npm runtime dependencies or network requests.
 
 ## Install
+
+Paste this into your coding agent:
+
+```text
+Read ~/.config/herdr-app/AGENTS.md, then inspect
+https://github.com/jeissonneira/herdr-space-picker and install the mod
+using its RECIPE.md. Start with the standalone picker. Offer the optional
++ button integration from docs/plus-button.md if I want clickable access.
+Ask before changing an existing shortcut or creating a personal layout.
+```
 
 Ask your agent to read this repository's `RECIPE.md` and the installed `~/.config/herdr-app/AGENTS.md`, then copy `mods/space-picker/` to the app's `mods/` directory. Do not overwrite another mod. If the folder is renamed, update the helper path in `main.js` too.
 
@@ -24,7 +34,14 @@ herdr-app do mod.open '{"name":"space-picker"}'
 
 Optionally merge the `keys.json` snippet into your existing keys. It assigns **⌘N** to this picker, replacing the normal New space shortcut. Choose another shortcut if you want to preserve that binding. Do not replace the whole keys file.
 
-The mod works over the original layout. It does not add a sidebar button or change Herdr's existing + controls. See [the integration investigation](docs/integration.md) for the supported release path and the proposed upstream integration.
+Choose the setup that suits you:
+
+| Setup | What changes |
+| --- | --- |
+| **Standalone** | Keep the original layout; open the picker with the direct command or an optional shortcut. |
+| **[Optional + integration](docs/plus-button.md)** | Create a personal layout/sidebar copy whose local + buttons open the picker. Remote actions remain unchanged. |
+
+The default installation leaves Herdr's + controls unchanged. Personal copies need maintenance when Herdr updates its sidebar. See [the integration investigation](docs/integration.md) for the proposed upstream support.
 
 ## Use
 
@@ -58,4 +75,8 @@ Restore the individual shortcut you changed, then remove `mods/space-picker/` fr
 
 ## Distribution
 
-This repository contains one mod, a recipe, a preview, and an optional keys snippet. Publish to GitHub with topic `herdr-mod` for Herdr's Mods directory. No custom layout is required. Nothing has been published yet.
+This repository contains one mod, a recipe, a preview, and an optional keys snippet. Publish to GitHub with topic `herdr-mod` for Herdr's Mods directory. No custom layout is required. The public repository is https://github.com/jeissonneira/herdr-space-picker. Herdr discovers it through the herdr-mod GitHub topic; marketplace indexing is separate from publication.
+
+## License
+
+[MIT](LICENSE).
